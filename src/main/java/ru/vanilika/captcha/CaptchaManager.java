@@ -180,7 +180,8 @@ final class CaptchaManager implements Listener {
         pending.remove(p.getUniqueId());
         restoreInvulnerable(p);
         store.mark(p.getUniqueId(), ipOf(p));
-        Bukkit.getScheduler().runTask(plugin, p::closeInventory);
+        // ИСПРАВЛЕНО: лямбда вместо ссылки на метод, чтобы выбрать перегрузку с Runnable
+        Bukkit.getScheduler().runTask(plugin, () -> p.closeInventory());
         // чат пока был закрыт: убираем всё, что накопилось
         int lines = Math.max(0, Math.min(300, plugin.getConfig().getInt("clear-chat-lines", 100)));
         Component blank = Component.space();
