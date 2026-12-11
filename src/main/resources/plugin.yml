@@ -1,0 +1,17 @@
+name: VanilikaCaptcha
+version: '1.0.0'
+main: ru.vanilika.captcha.VanilikaCaptcha
+api-version: '1.21'
+description: Простая капча в меню для Vanilika, раз в несколько часов
+commands:
+  vcaptcha:
+    description: Управление капчей
+    usage: /vcaptcha <reload|status|reset <ник|all>>
+    aliases: [captcha]
+permissions:
+  vanilikacaptcha.admin:
+    description: Команды /vcaptcha
+    default: op
+  vanilikacaptcha.bypass:
+    description: Не проходить капчу
+    default: false
